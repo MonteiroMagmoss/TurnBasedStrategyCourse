@@ -1,23 +1,40 @@
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine.InputSystem;
+using System.Numerics;
 
 public class Unit : MonoBehaviour
 {
-    private Vector3 targetPosition;
+    private UnityEngine.Vector3 targetPosition;
+
+    PlayerInput playerInput;
+    void Start()
+    {
+        playerInput = GetComponent<PlayerInput>();
+        InputSystem.actions.Disable();
+        playerInput.currentActionMap?.Enable();
+    }
     void Update()
     {
-        Vector3 moveDirection = (targetPosition - transform.position).normalized;
-        float moveSpeed = 4f;
-        transform.position += moveDirection * moveSpeed * Time.deltaTime;
-
-        if (Vector3.Distance(transform.position, targetPosition) < 0.1f)
+        float stoppingDistance = 0.1f;
+        if (UnityEngine.Vector3.Distance(transform.position, targetPosition) > stoppingDistance)
         {
-            transform.position = targetPosition;
+            UnityEngine.Vector3 moveDirection = (targetPosition - transform.position).normalized;
+            float moveSpeed = 4f;
+            transform.position += moveDirection * moveSpeed * Time.deltaTime;
         }
 
-        Move(new Vector3(4f, 0f, 4f));
+        UnityEngine.Vector2 mousePosition = playerInput.actions["MousePosition"].ReadValue<UnityEngine.Vector2>();
+
+        if(playerInput.actions["RightClick"].triggered)
+        {
+            Move(MouseWorld.GetPosition(mousePosition));
+        }
     }
-    private void Move(Vector3 targetPosition)
+    private void Move(UnityEngine.Vector3 targetPosition)
     {
         this.targetPosition = targetPosition;
     }
+
 }
