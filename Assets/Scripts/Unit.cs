@@ -9,12 +9,9 @@ public class Unit : MonoBehaviour
     [SerializeField] private Animator unitAnimator;
     private UnityEngine.Vector3 targetPosition;
 
-    PlayerInput playerInput;
-    void Start()
+    void Awake()
     {
-        playerInput = GetComponent<PlayerInput>();
-        InputSystem.actions.Disable();
-        playerInput.currentActionMap?.Enable();
+        targetPosition = transform.position;
     }
     void Update()
     {
@@ -35,15 +32,8 @@ public class Unit : MonoBehaviour
         {
             unitAnimator.SetBool("IsWalking", false);
         }
-
-        UnityEngine.Vector2 mousePosition = playerInput.actions["MousePosition"].ReadValue<UnityEngine.Vector2>();
-
-        if(playerInput.actions["RightClick"].triggered)
-        {
-            Move(MouseWorld.GetPosition(mousePosition));
-        }
     }
-    private void Move(UnityEngine.Vector3 targetPosition)
+    public void Move(UnityEngine.Vector3 targetPosition)
     {
         this.targetPosition = targetPosition;
     }
