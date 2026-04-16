@@ -1,13 +1,27 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using System.Collections.Generic;
+using System;
 
 public class UnitActionSystem : MonoBehaviour
 {
+    public static UnitActionSystem Instance { get; private set; }
+    public event EventHandler OnSelectedUnitChanged;
     [SerializeField] private Unit selectedUnit;
     [SerializeField] private LayerMask unitPlayerMask;
 
     PlayerInput playerInput;
+    void Awake()
+    {
+        if(Instance != null)
+        {
+            Debug.LogError("There is more than one UnitActionSystem! " + transform + " - " + Instance);
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+    } 
     void Start()
     {
         playerInput = GetComponent<PlayerInput>();
@@ -22,6 +36,7 @@ public class UnitActionSystem : MonoBehaviour
         
         if(playerInput.actions["RightClick"].triggered)
         {
+            
             selectedUnit.Move(MouseWorld.GetPosition(mousePosition));
         }
     }
@@ -34,7 +49,7 @@ public class UnitActionSystem : MonoBehaviour
             {
                 if(raycastHit.transform.TryGetComponent<Unit>(out Unit unit))
                 {
-                    selectedUnit = unit;
+                    SetSelectedUnit(unit);
                     return true;
                 }
 
@@ -44,5 +59,14 @@ public class UnitActionSystem : MonoBehaviour
             }
         }
         return false;
+    }
+    private void SetSelectedUnit(Unit unit)
+    {
+        selectedUnit = unit;
+        OnSelectedUnitChanged?.Invoke(this, EventArgs.Empty);
+    }
+    public Unit GetSelectedUnit()
+    {
+        return selectedUnit;
     }
 }
