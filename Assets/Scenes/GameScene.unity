@@ -620,6 +620,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 144feec1dd2081e4c9c54e0d6c7775e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Testing
+  playerInput: {fileID: 1062422718}
+  gridDebugObjectPrefab: {fileID: 4500020553080215224, guid: 1beee634885498b4dad8cb6511b460d2, type: 3}
 --- !u!4 &1062422717
 Transform:
   m_ObjectHideFlags: 0
