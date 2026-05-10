@@ -1,16 +1,38 @@
+using TMPro;
 using UnityEngine;
 
 public class MoveAction : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private Animator unitAnimator;
 
-    // Update is called once per frame
-    void Update()
+    private UnityEngine.Vector3 targetPosition;
+
+    void Awake()
     {
-        
+        targetPosition = transform.position;
+    }
+    void Update() 
+    {
+        float stoppingDistance = 0.1f;
+        if (UnityEngine.Vector3.Distance(transform.position, targetPosition) > stoppingDistance)
+        {
+            UnityEngine.Vector3 moveDirection = (targetPosition - transform.position).normalized;
+            float moveSpeed = 4f;
+            transform.position += moveDirection * moveSpeed * Time.deltaTime;
+
+            float speedRotation = 10f;
+
+            transform.forward = UnityEngine.Vector3.Lerp(transform.forward, moveDirection, Time.deltaTime * speedRotation);
+
+            unitAnimator.SetBool("IsWalking", true);
+        }
+        else
+        {
+            unitAnimator.SetBool("IsWalking", false);
+        }
+    }
+    public void Move(UnityEngine.Vector3 targetPosition)
+    {
+        this.targetPosition = targetPosition;
     }
 }
