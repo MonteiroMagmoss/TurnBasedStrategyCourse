@@ -1,14 +1,19 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
 public class MoveAction : MonoBehaviour
 {
     [SerializeField] private Animator unitAnimator;
+    [SerializeField] private int maxMoveDistance = 4;
 
     private UnityEngine.Vector3 targetPosition;
+    private Unit unit;
 
     void Awake()
     {
+        unit = GetComponent<Unit>();
         targetPosition = transform.position;
     }
     void Update() 
@@ -34,5 +39,23 @@ public class MoveAction : MonoBehaviour
     public void Move(UnityEngine.Vector3 targetPosition)
     {
         this.targetPosition = targetPosition;
+    }
+
+    public List<GridPosition> GetValidActionGridPositionList() 
+    {
+        List<GridPosition> validGridPositionList = new List<GridPosition>();
+
+        GridPosition unitGridPosition = unit.GetGridPosition();
+
+        for (int x = -maxMoveDistance; x <= maxMoveDistance; x++) 
+        {
+            for (int z = -maxMoveDistance; z <= maxMoveDistance; z++) 
+            {
+                GridPosition offsetGridPosition = new GridPosition(x,z);
+                GridPosition testGridPostion = unitGridPosition + offsetGridPosition;
+                Debug.Log("testGridPostion: " + testGridPostion);
+            }
+        }
+        return validGridPositionList;
     }
 }
