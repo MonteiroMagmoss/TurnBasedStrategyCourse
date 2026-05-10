@@ -39,7 +39,7 @@ public class UnitActionSystem : MonoBehaviour
         if(playerInput.actions["RightClick"].triggered)
         {
             
-            selectedUnit.Move(MouseWorld.GetPosition(mousePosition));
+            selectedUnit.GetMoveAction().Move(MouseWorld.GetPosition(mousePosition));
         }
     }
     private bool TryHandleUnitSelection(Vector2 mousePosition)
