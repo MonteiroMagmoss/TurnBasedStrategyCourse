@@ -1,6 +1,7 @@
 using NUnit.Framework;
-using UnityEngine;
 using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine;
 
 public class GridSystemVisual : MonoBehaviour
 {
@@ -39,6 +40,10 @@ public class GridSystemVisual : MonoBehaviour
             }
         }
     }
+    private void Update()
+    {
+        UpdateGridVisual();
+    }
     public void HideAllGridPosition() 
     {
         for (int x = 0; x < LevelGrid.Instance.GetWidth(); x++)
@@ -55,5 +60,14 @@ public class GridSystemVisual : MonoBehaviour
         {
             gridSystemVisualSingleArray[gridPosition.x, gridPosition.z].Show();
         }
+    }
+
+    public void UpdateGridVisual() 
+    {
+        HideAllGridPosition();
+
+        Unit selectedUnit = UnitActionSystem.Instance.GetSelectedUnit();
+        ShowGridPositionList(
+            selectedUnit.GetMoveAction().GetValidActionGridPositionList());
     }
 }
