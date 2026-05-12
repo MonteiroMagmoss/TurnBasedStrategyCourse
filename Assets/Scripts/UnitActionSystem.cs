@@ -36,6 +36,13 @@ public class UnitActionSystem : MonoBehaviour
 
         if (TryHandleUnitSelection(mousePosition)) return;
 
+        if(selectedUnit != null)
+        {
+            GridSystemVisual.Instance.HideAllGridPosition();
+            GridSystemVisual.Instance.ShowGridPositionList(
+                selectedUnit.GetMoveAction().GetValidActionGridPositionList());
+        }
+
         if (playerInput.actions["RightClick"].triggered)
         {
             
