@@ -22,6 +22,7 @@ public class SpinAction : BaseAction
     }
     public void Spin() 
     {
+        totalSpinAmount = 0f;
         isActive = true;
     }
 }
