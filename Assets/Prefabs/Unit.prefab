@@ -115,6 +115,7 @@ GameObject:
   - component: {fileID: 7341969153258325883}
   - component: {fileID: 3954788557469130166}
   - component: {fileID: 8371019998688174677}
+  - component: {fileID: 7633569366972006136}
   - component: {fileID: 7122366515371472519}
   m_Layer: 7
   m_Name: Unit
@@ -166,6 +167,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MoveAction
   unitAnimator: {fileID: 5478538852179305888}
   maxMoveDistance: 4
+--- !u!114 &7633569366972006136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8371102871458482128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b8fe9437a41c934e9351daccac2120c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpinAction
 --- !u!65 &7122366515371472519
 BoxCollider:
   m_ObjectHideFlags: 0

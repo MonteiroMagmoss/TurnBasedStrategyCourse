@@ -10,6 +10,7 @@ public class MoveAction : MonoBehaviour
 
     private UnityEngine.Vector3 targetPosition;
     private Unit unit;
+    private bool isActive;
 
     void Awake()
     {
@@ -18,27 +19,34 @@ public class MoveAction : MonoBehaviour
     }
     void Update() 
     {
+        if (!isActive)
+        {
+            return;
+        }
+        UnityEngine.Vector3 moveDirection = (targetPosition - transform.position).normalized;
+        
         float stoppingDistance = 0.1f;
         if (UnityEngine.Vector3.Distance(transform.position, targetPosition) > stoppingDistance)
         {
-            UnityEngine.Vector3 moveDirection = (targetPosition - transform.position).normalized;
             float moveSpeed = 4f;
             transform.position += moveDirection * moveSpeed * Time.deltaTime;
 
-            float speedRotation = 10f;
-
-            transform.forward = UnityEngine.Vector3.Lerp(transform.forward, moveDirection, Time.deltaTime * speedRotation);
 
             unitAnimator.SetBool("IsWalking", true);
         }
         else
         {
             unitAnimator.SetBool("IsWalking", false);
+            isActive = false;
         }
+        float speedRotation = 10f;
+
+        transform.forward = UnityEngine.Vector3.Lerp(transform.forward, moveDirection, Time.deltaTime * speedRotation);
     }
     public void Move(GridPosition gridPosition)
     {
         this.targetPosition = LevelGrid.Instance.GetWorldPosition(gridPosition);
+        isActive = true;
     }
 
     public bool IsValidActionGridPosition(GridPosition gridPosition) 

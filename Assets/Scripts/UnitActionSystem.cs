@@ -54,6 +54,10 @@ public class UnitActionSystem : MonoBehaviour
                 selectedUnit.GetMoveAction().Move(mouseGridPosition);
             }
         }
+        if (playerInput.actions["Space"].triggered)
+        {
+            selectedUnit.GetSpinAction().Spin();
+        }
     }
     private bool TryHandleUnitSelection(Vector2 mousePosition)
     {
