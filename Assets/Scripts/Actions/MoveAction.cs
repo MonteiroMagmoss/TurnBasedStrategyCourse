@@ -3,18 +3,16 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-public class MoveAction : MonoBehaviour
+public class MoveAction : BaseAction
 {
     [SerializeField] private Animator unitAnimator;
     [SerializeField] private int maxMoveDistance = 4;
 
     private UnityEngine.Vector3 targetPosition;
-    private Unit unit;
-    private bool isActive;
 
-    void Awake()
+    protected override void Awake()
     {
-        unit = GetComponent<Unit>();
+        base.Awake();
         targetPosition = transform.position;
     }
     void Update() 

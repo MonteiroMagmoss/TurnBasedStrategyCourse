@@ -1,9 +1,9 @@
 using UnityEngine;
 
-public class SpinAction : MonoBehaviour
+public class SpinAction : BaseAction
 {
     private float totalSpinAmount;
-    private bool isActive;
+
     void Update()
     {
         if (!isActive) 
