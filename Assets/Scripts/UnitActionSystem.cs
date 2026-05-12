@@ -34,12 +34,18 @@ public class UnitActionSystem : MonoBehaviour
     {
         UnityEngine.Vector2 mousePosition = playerInput.actions["MousePosition"].ReadValue<UnityEngine.Vector2>();
 
-        if(TryHandleUnitSelection(mousePosition)) return;
-        
-        if(playerInput.actions["RightClick"].triggered)
+        if (TryHandleUnitSelection(mousePosition)) return;
+
+        if (playerInput.actions["RightClick"].triggered)
         {
             
-            selectedUnit.GetMoveAction().Move(MouseWorld.GetPosition(mousePosition));
+
+            GridPosition mouseGridPosition = LevelGrid.Instance.GetGridPosition(MouseWorld.GetPosition(mousePosition));
+
+            if (selectedUnit.GetMoveAction().IsValidActionGridPosition(mouseGridPosition))
+            {
+                selectedUnit.GetMoveAction().Move(mouseGridPosition);
+            }
         }
     }
     private bool TryHandleUnitSelection(Vector2 mousePosition)

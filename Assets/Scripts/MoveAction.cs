@@ -36,9 +36,16 @@ public class MoveAction : MonoBehaviour
             unitAnimator.SetBool("IsWalking", false);
         }
     }
-    public void Move(UnityEngine.Vector3 targetPosition)
+    public void Move(GridPosition gridPosition)
     {
-        this.targetPosition = targetPosition;
+        this.targetPosition = LevelGrid.Instance.GetWorldPosition(gridPosition);
+    }
+
+    public bool IsValidActionGridPosition(GridPosition gridPosition) 
+    {
+        //Get valid grid position list
+        List<GridPosition> validGridPosition = GetValidActionGridPositionList();
+        return validGridPosition.Contains(gridPosition);
     }
 
     public List<GridPosition> GetValidActionGridPositionList() 
@@ -53,7 +60,25 @@ public class MoveAction : MonoBehaviour
             {
                 GridPosition offsetGridPosition = new GridPosition(x,z);
                 GridPosition testGridPostion = unitGridPosition + offsetGridPosition;
-                Debug.Log("testGridPostion: " + testGridPostion);
+
+                if (!LevelGrid.Instance.IsValidGridPosition(testGridPostion)) 
+                {
+                    //Not a valid grid position, skip it
+                    continue;
+                }
+                if (unitGridPosition == testGridPostion)
+                {
+                    //Same grid position where the unit is currently located, skip it
+                    continue;
+                }
+                if (LevelGrid.Instance.HasAnyUnitOnGridPosition(testGridPostion)) 
+                {
+                    //There is another unit on this grid position, skip it
+                    continue;
+                }
+
+                validGridPositionList.Add(testGridPostion);
+                //Debug.Log("testGridPostion: " + testGridPostion);
             }
         }
         return validGridPositionList;

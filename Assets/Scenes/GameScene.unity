@@ -282,8 +282,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.42412925, y: -0.000000021072406, z: 0.000000009869045, w: 0.9056017}
-  m_LocalPosition: {x: 0, y: 12, z: -10}
+  m_LocalRotation: {x: 0.35826364, y: 0.00000001542457, z: -0.00000000591896, w: 0.9336205}
+  m_LocalPosition: {x: 0, y: 8.999994, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -943,8 +943,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1213215952}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.42412922, y: -0.000000021072402, z: 0.000000009869042, w: 0.90560174}
-  m_LocalPosition: {x: 0, y: 12, z: -10}
+  m_LocalRotation: {x: 0.3582636, y: 0.000000015424568, z: -0.0000000059189595, w: 0.9336205}
+  m_LocalPosition: {x: 0, y: 8.999994, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1111,7 +1111,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Cinemachine::Cinemachine.CinemachineTransposer
   m_BindingMode: 1
-  m_FollowOffset: {x: 0, y: 12, z: -10}
+  m_FollowOffset: {x: 0, y: 8.999994, z: -10}
   m_XDamping: 0
   m_YDamping: 0
   m_ZDamping: 0
@@ -1259,15 +1259,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 7341969153258325883, guid: b7e19995245bc7849a3b203c73fc37d6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.22
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7341969153258325883, guid: b7e19995245bc7849a3b203c73fc37d6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.0000000039387658
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7341969153258325883, guid: b7e19995245bc7849a3b203c73fc37d6, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7341969153258325883, guid: b7e19995245bc7849a3b203c73fc37d6, type: 3}
       propertyPath: m_LocalRotation.w
