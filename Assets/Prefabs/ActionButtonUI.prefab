@@ -146,6 +146,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 600963423720516147}
+  - component: {fileID: 7298889203031019740}
   - component: {fileID: 5239512743161831684}
   - component: {fileID: 6648578503943932901}
   - component: {fileID: 1100504146302440797}
@@ -178,6 +179,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 60, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &7298889203031019740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8128757297959525514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44aa38f5160d8cf48bd028470356f532, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActionButtonUI
 --- !u!222 &5239512743161831684
 CanvasRenderer:
   m_ObjectHideFlags: 0
