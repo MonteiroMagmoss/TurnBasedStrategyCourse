@@ -191,6 +191,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44aa38f5160d8cf48bd028470356f532, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ActionButtonUI
+  textMeshPro: {fileID: 6699206817921200387}
+  button: {fileID: 1100504146302440797}
 --- !u!222 &5239512743161831684
 CanvasRenderer:
   m_ObjectHideFlags: 0

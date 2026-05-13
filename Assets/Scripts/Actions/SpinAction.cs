@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class SpinAction : BaseAction
 {
+    [SerializeField] private string actionName = "Spin";
     private float totalSpinAmount;
 
     void Update()
@@ -27,5 +28,9 @@ public class SpinAction : BaseAction
         this.onActionComplete = onActionComplete;
         isActive = true;
         totalSpinAmount = 0f;
+    }
+    public override string GetActionName()
+    {
+        return actionName;
     }
 }

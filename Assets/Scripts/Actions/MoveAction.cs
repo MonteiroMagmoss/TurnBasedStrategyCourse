@@ -6,6 +6,7 @@ using System;
 
 public class MoveAction : BaseAction
 {
+    [SerializeField] private string actionName = "Move";
     [SerializeField] private Animator unitAnimator;
     [SerializeField] private int maxMoveDistance = 4;
 
@@ -91,5 +92,9 @@ public class MoveAction : BaseAction
             }
         }
         return validGridPositionList;
+    }
+    public override string GetActionName()
+    {
+        return actionName;
     }
 }
