@@ -14,6 +14,7 @@ public class UnitActionSystem : MonoBehaviour
     [SerializeField] private LayerMask unitPlayerMask;
 
     PlayerInput playerInput;
+    private bool isBusy;
     void Awake()
     {
         if(Instance != null)
@@ -32,6 +33,10 @@ public class UnitActionSystem : MonoBehaviour
     }
     void Update()
     {
+        if(isBusy)
+        {
+            return;
+        }
         UnityEngine.Vector2 mousePosition = playerInput.actions["MousePosition"].ReadValue<UnityEngine.Vector2>();
 
         if (TryHandleUnitSelection(mousePosition)) return;
@@ -51,13 +56,23 @@ public class UnitActionSystem : MonoBehaviour
 
             if (selectedUnit.GetMoveAction().IsValidActionGridPosition(mouseGridPosition))
             {
-                selectedUnit.GetMoveAction().Move(mouseGridPosition);
+                SetBusy();
+                selectedUnit.GetMoveAction().Move(mouseGridPosition, ClearBusy);
             }
         }
         if (playerInput.actions["Space"].triggered)
         {
-            selectedUnit.GetSpinAction().Spin();
+            SetBusy();
+            selectedUnit.GetSpinAction().Spin(ClearBusy);
         }
+    }
+    private void SetBusy() 
+    {
+        isBusy = true;
+    }
+    private void ClearBusy() 
+    {
+        isBusy = false;
     }
     private bool TryHandleUnitSelection(Vector2 mousePosition)
     {

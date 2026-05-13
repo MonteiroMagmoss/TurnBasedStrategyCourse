@@ -2,6 +2,7 @@ using NUnit.Framework;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using System;
 
 public class MoveAction : BaseAction
 {
@@ -36,13 +37,15 @@ public class MoveAction : BaseAction
         {
             unitAnimator.SetBool("IsWalking", false);
             isActive = false;
+            onActionComplete();
         }
         float speedRotation = 10f;
 
         transform.forward = UnityEngine.Vector3.Lerp(transform.forward, moveDirection, Time.deltaTime * speedRotation);
     }
-    public void Move(GridPosition gridPosition)
+    public void Move(GridPosition gridPosition,Action onActionComplete)
     {
+        this.onActionComplete = onActionComplete;
         this.targetPosition = LevelGrid.Instance.GetWorldPosition(gridPosition);
         isActive = true;
     }

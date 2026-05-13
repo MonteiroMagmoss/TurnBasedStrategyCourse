@@ -1,9 +1,12 @@
 using UnityEngine;
+using System.Collections;
+using System;
 
 public abstract class BaseAction : MonoBehaviour
 {
     protected Unit unit;
     protected bool isActive;
+    protected Action onActionComplete;
 
     protected virtual void Awake()
     {
