@@ -1,16 +1,18 @@
 using UnityEngine;
-
+using UnityEngine.UI;
 public class UnitActionSystemUI : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private Transform actionButtonPrefab;
+    [SerializeField] private Transform actionButtonContainerTransform;
+    
+    private void Start()
     {
-        
+        CreateUnitActionButtons();
     }
-
-    // Update is called once per frame
-    void Update()
+    private void CreateUnitActionButtons() 
     {
-        
+        Unit selectedUnit = UnitActionSystem.Instance.GetSelectedUnit();
+        foreach (BaseAction baseAction in selectedUnit.GetBaseActionArray())
+        {}
     }
 }
