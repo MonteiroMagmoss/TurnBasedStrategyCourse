@@ -14,6 +14,7 @@ public class UnitActionSystem : MonoBehaviour
     [SerializeField] private LayerMask unitPlayerMask;
 
     PlayerInput playerInput;
+    BaseAction selectedAction;
     private bool isBusy;
     void Awake()
     {
@@ -30,6 +31,8 @@ public class UnitActionSystem : MonoBehaviour
         playerInput = GetComponent<PlayerInput>();
         InputSystem.actions.Disable();
         playerInput.currentActionMap?.Enable();
+
+        SetSelectedUnit(selectedUnit);
     }
     void Update()
     {
@@ -97,7 +100,14 @@ public class UnitActionSystem : MonoBehaviour
     private void SetSelectedUnit(Unit unit)
     {
         selectedUnit = unit;
+
+        SetSelectedAction(unit.GetMoveAction());
+
         OnSelectedUnitChanged?.Invoke(this, EventArgs.Empty);
+    }
+    public void SetSelectedAction(BaseAction baseAction)
+    {
+        selectedAction = baseAction;
     }
     public Unit GetSelectedUnit()
     {
