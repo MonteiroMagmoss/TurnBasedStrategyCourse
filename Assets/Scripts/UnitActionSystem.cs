@@ -51,22 +51,33 @@ public class UnitActionSystem : MonoBehaviour
                 selectedUnit.GetMoveAction().GetValidActionGridPositionList());
         }
 
-        if (playerInput.actions["RightClick"].triggered)
+        if (TryHandleUnitSelection(mousePosition)) 
         {
-            
+            return;
+        }
 
+        HandleSelectedAction(mousePosition);
+    }
+    private void HandleSelectedAction(Vector2 mousePosition)
+    {
+        if (playerInput.actions["RightClick"].triggered) 
+        {
             GridPosition mouseGridPosition = LevelGrid.Instance.GetGridPosition(MouseWorld.GetPosition(mousePosition));
 
-            if (selectedUnit.GetMoveAction().IsValidActionGridPosition(mouseGridPosition))
+            switch (selectedAction) 
             {
-                SetBusy();
-                selectedUnit.GetMoveAction().Move(mouseGridPosition, ClearBusy);
+                case MoveAction moveAction:
+                    if (moveAction.IsValidActionGridPosition(mouseGridPosition))
+                    {
+                        SetBusy();
+                        moveAction.Move(mouseGridPosition, ClearBusy);
+                    }
+                    break;
+                case SpinAction spinAction:
+                    SetBusy();
+                    spinAction.Spin(ClearBusy);
+                    break;
             }
-        }
-        if (playerInput.actions["Space"].triggered)
-        {
-            SetBusy();
-            selectedUnit.GetSpinAction().Spin(ClearBusy);
         }
     }
     private void SetBusy() 
