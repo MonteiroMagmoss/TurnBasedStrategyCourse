@@ -282,8 +282,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.22971147, y: 7.939035e-15, z: -1.8737949e-15, w: 0.9732588}
-  m_LocalPosition: {x: 0, y: 4.998936, z: -10}
+  m_LocalRotation: {x: 0.22975281, y: 0.0000000060071517, z: -0.0000000014180953, w: 0.973249}
+  m_LocalPosition: {x: 0, y: 4.999997, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1281,8 +1281,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1213215952}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.22971146, y: 8.340792e-15, z: -3.575989e-15, w: 0.9732588}
-  m_LocalPosition: {x: 0, y: 4.998936, z: -10}
+  m_LocalRotation: {x: 0.2297528, y: 0.000000006007151, z: -0.0000000014180951, w: 0.973249}
+  m_LocalPosition: {x: 0, y: 4.999997, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1449,7 +1449,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Cinemachine::Cinemachine.CinemachineTransposer
   m_BindingMode: 1
-  m_FollowOffset: {x: 0, y: 4.998936, z: -10}
+  m_FollowOffset: {x: 0, y: 4.999997, z: -10}
   m_XDamping: 0
   m_YDamping: 0
   m_ZDamping: 0

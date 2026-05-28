@@ -1,6 +1,7 @@
-using UnityEngine;
-using System.Collections;
 using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 
 public abstract class BaseAction : MonoBehaviour
 {
@@ -14,4 +15,15 @@ public abstract class BaseAction : MonoBehaviour
     }
 
     public abstract string GetActionName();
+
+    public abstract void TakeAction(GridPosition gridPosition, Action onActionComplete);
+
+    public bool IsValidActionGridPosition(GridPosition gridPosition)
+    {
+        //Get valid grid position list
+        List<GridPosition> validGridPosition = GetValidActionGridPositionList();
+        return validGridPosition.Contains(gridPosition);
+    }
+
+    public abstract List<GridPosition> GetValidActionGridPositionList();
 }

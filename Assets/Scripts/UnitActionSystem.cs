@@ -64,6 +64,13 @@ public class UnitActionSystem : MonoBehaviour
         {
             GridPosition mouseGridPosition = LevelGrid.Instance.GetGridPosition(MouseWorld.GetPosition(mousePosition));
 
+            if (selectedAction.IsValidActionGridPosition(mouseGridPosition)) 
+            {
+                SetBusy();
+                selectedAction.TakeAction(mouseGridPosition, ClearBusy);
+            }
+            /*
+             mesmo codigo usando o switch, mas como só tem 2 ações, não tem necessidade de usar o switch
             switch (selectedAction) 
             {
                 case MoveAction moveAction:
@@ -78,6 +85,7 @@ public class UnitActionSystem : MonoBehaviour
                     spinAction.Spin(ClearBusy);
                     break;
             }
+            */
         }
     }
     private void SetBusy() 

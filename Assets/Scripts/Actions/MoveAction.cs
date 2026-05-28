@@ -44,21 +44,14 @@ public class MoveAction : BaseAction
 
         transform.forward = UnityEngine.Vector3.Lerp(transform.forward, moveDirection, Time.deltaTime * speedRotation);
     }
-    public void Move(GridPosition gridPosition,Action onActionComplete)
+    public override void TakeAction(GridPosition gridPosition, Action onActionComplete)
     {
         this.onActionComplete = onActionComplete;
         this.targetPosition = LevelGrid.Instance.GetWorldPosition(gridPosition);
         isActive = true;
     }
 
-    public bool IsValidActionGridPosition(GridPosition gridPosition) 
-    {
-        //Get valid grid position list
-        List<GridPosition> validGridPosition = GetValidActionGridPositionList();
-        return validGridPosition.Contains(gridPosition);
-    }
-
-    public List<GridPosition> GetValidActionGridPositionList() 
+    public override List<GridPosition> GetValidActionGridPositionList() 
     {
         List<GridPosition> validGridPositionList = new List<GridPosition>();
 
