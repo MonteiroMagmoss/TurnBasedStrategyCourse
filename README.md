@@ -1,1 +1,3 @@
-## Repositorio dos codigos do curso de Turn Base Strategy
+## Project Turn Base Strategy
+
+Repositorio dos codigos do curso de Turn Base Strategy
