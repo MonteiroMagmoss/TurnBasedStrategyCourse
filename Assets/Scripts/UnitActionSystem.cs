@@ -1,8 +1,9 @@
-using UnityEngine;
-using UnityEngine.InputSystem;
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
 public class UnitActionSystem : MonoBehaviour
 {
@@ -37,6 +38,10 @@ public class UnitActionSystem : MonoBehaviour
     void Update()
     {
         if(isBusy)
+        {
+            return;
+        }
+        if(UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject())
         {
             return;
         }
