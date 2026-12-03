@@ -3,4 +3,4 @@
 Repositorio dos codigos do curso de Turn Base Strategy
 
 
-Conferindo Alterações no README
+Definir esse repositorio para publico ou privado
