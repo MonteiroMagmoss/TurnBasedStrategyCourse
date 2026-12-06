@@ -66,7 +66,7 @@ public class UnitActionSystem : MonoBehaviour
 
         HandleSelectedAction(mousePosition);
     }
-    private void HandleSelectedAction(Vector2 mousePosition)
+    private void HandleSelectedAction(UnityEngine.Vector2 mousePosition)
     {
         if (playerInput.actions["RightClick"].triggered) 
         {
@@ -108,7 +108,7 @@ public class UnitActionSystem : MonoBehaviour
         
         OnBusyChanged?.Invoke(this, isBusy);
     }
-    private bool TryHandleUnitSelection(Vector2 mousePosition)
+    private bool TryHandleUnitSelection(UnityEngine.Vector2 mousePosition)
     {
         if (playerInput.actions["Click"].triggered)
         {
