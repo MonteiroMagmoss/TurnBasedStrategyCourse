@@ -1,6 +1,5 @@
 ## Project Turn Base Strategy
 
-Repositorio dos codigos do curso de Turn Base Strategy
+Repositorio publico dos codigos do curso de Turn Base Strategy
 
-
-Definir esse repositorio para publico ou privado
+- Criação de grids, IA e base de turnos.
